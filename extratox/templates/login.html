@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>ExtratoX — Login</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%}
+body{
+  font-family:'Inter',sans-serif;color:#EDE5D4;
+  background:#030508;min-height:100vh;
+  background-image:
+    linear-gradient(rgba(197,165,102,.016) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(197,165,102,.016) 1px,transparent 1px);
+  background-size:56px 56px;
+}
+.wrap{display:grid;grid-template-columns:1.15fr 1fr;min-height:100vh}
+
+/* ── ESQUERDA ── */
+.L{
+  background:linear-gradient(150deg,rgba(197,165,102,.07) 0%,rgba(3,5,8,.02) 55%,transparent 100%);
+  border-right:1px solid rgba(197,165,102,.1);
+  padding:clamp(28px,5vh,56px) clamp(24px,3.5vw,52px);
+  display:flex;flex-direction:column;justify-content:space-between;
+  position:relative;overflow:hidden;
+}
+.L::after{content:'';position:absolute;bottom:-100px;right:-100px;
+  width:clamp(180px,26vw,340px);height:clamp(180px,26vw,340px);
+  border-radius:50%;border:1px solid rgba(197,165,102,.06);pointer-events:none;}
+.brand{display:flex;align-items:center;gap:10px;}
+.mark{
+  width:clamp(28px,2.8vw,38px);height:clamp(28px,2.8vw,38px);
+  background:rgba(197,165,102,.1);border:1px solid rgba(197,165,102,.24);
+  border-radius:8px;display:flex;align-items:center;justify-content:center;
+  font-family:'Cormorant Garamond',serif;font-size:clamp(11px,1.1vw,15px);
+  font-weight:700;color:#C5A566;flex-shrink:0;
+}
+.bname{font-size:clamp(7px,.65vw,10px);letter-spacing:3px;text-transform:uppercase;color:rgba(237,229,212,.25);font-weight:600;}
+.mid{flex:1;display:flex;flex-direction:column;justify-content:center;padding:clamp(16px,2.5vh,32px) 0;}
+.pname{font-family:'Cormorant Garamond',serif;font-size:clamp(42px,5.8vw,80px);font-weight:600;line-height:.9;color:#EDE5D4;margin-bottom:clamp(4px,.5vh,8px);}
+.pname .x{
+  background:linear-gradient(110deg,#EDE5D4 10%,#C5A566 35%,#D4B87A 55%,#EDE5D4 75%);
+  background-size:600px;
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  animation:sh 5s linear infinite;
+}
+@keyframes sh{0%{background-position:-600px 0}100%{background-position:600px 0}}
+.ptag{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(12px,1.2vw,17px);color:rgba(197,165,102,.42);margin-bottom:clamp(14px,2vh,24px);letter-spacing:.5px;}
+.spd{display:flex;align-items:center;gap:clamp(8px,1vw,14px);padding:clamp(10px,1.2vh,14px) clamp(12px,1.4vw,18px);background:rgba(197,165,102,.05);border:1px solid rgba(197,165,102,.14);border-left:3px solid rgba(197,165,102,.6);border-radius:0 6px 6px 0;margin-bottom:clamp(14px,2vh,24px);}
+.spdn{font-family:'Cormorant Garamond',serif;font-size:clamp(26px,3.5vw,48px);font-weight:600;color:#C5A566;line-height:1;flex-shrink:0;}
+.spdt{font-size:clamp(11px,.9vw,13px);font-weight:600;color:rgba(237,229,212,.55);}
+.spds{font-size:clamp(9px,.75vw,11px);color:rgba(237,229,212,.25);margin-top:3px;line-height:1.55;}
+.bens{display:flex;flex-direction:column;}
+.ben{display:flex;align-items:flex-start;gap:clamp(8px,1vw,14px);padding:clamp(9px,1.2vh,13px) 0;border-bottom:1px solid rgba(197,165,102,.07);}
+.ben:last-child{border-bottom:none;}
+.bnum{font-family:'Cormorant Garamond',serif;font-size:clamp(14px,1.4vw,19px);font-weight:300;color:rgba(197,165,102,.22);min-width:22px;line-height:1.3;flex-shrink:0;}
+.btt{font-size:clamp(11px,.9vw,13px);font-weight:600;color:rgba(237,229,212,.58);margin-bottom:2px;}
+.bdd{font-size:clamp(9px,.78vw,11px);color:rgba(237,229,212,.26);line-height:1.6;}
+.lfoot{font-size:clamp(8px,.65vw,10px);color:rgba(197,165,102,.2);letter-spacing:.8px;line-height:1.9;}
+
+/* ── DIREITA ── */
+.R{
+  background:rgba(4,6,12,.97);
+  padding:clamp(28px,5vh,56px) clamp(24px,3.8vw,52px);
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.rlogo{font-family:'Cormorant Garamond',serif;font-size:clamp(26px,3.5vw,52px);font-weight:600;color:#EDE5D4;line-height:1;margin-bottom:4px;}
+.rlogo .x{color:#C5A566;}
+.rsub{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(11px,1vw,14px);color:rgba(197,165,102,.32);margin-bottom:clamp(18px,2.8vh,32px);letter-spacing:.8px;}
+.orn{display:flex;align-items:center;gap:10px;margin-bottom:clamp(14px,2.2vh,24px);}
+.ornl{flex:1;height:1px;background:rgba(197,165,102,.1);}
+.ornd{font-size:7px;color:rgba(197,165,102,.24);}
+.fld{margin-bottom:clamp(10px,1.5vh,16px);}
+.fld label{display:block;font-size:clamp(8px,.65vw,10px);font-weight:600;letter-spacing:3px;text-transform:uppercase;color:rgba(197,165,102,.36);margin-bottom:6px;}
+.fld input{
+  width:100%;background:rgba(197,165,102,.04);border:1px solid rgba(197,165,102,.15);
+  border-radius:8px;color:#EDE5D4;font-family:'Inter',sans-serif;
+  font-size:clamp(13px,1.1vw,16px);font-weight:300;
+  padding:clamp(10px,1.3vh,14px) 16px;
+  caret-color:#C5A566;outline:none;transition:all .25s;
+}
+.fld input:focus{border-color:rgba(197,165,102,.5);background:rgba(197,165,102,.07);box-shadow:0 0 0 3px rgba(197,165,102,.06);}
+.fld input::placeholder{color:rgba(197,165,102,.22);}
+.btn{
+  width:100%;background:rgba(197,165,102,.11);border:1px solid rgba(197,165,102,.4);
+  border-radius:8px;color:#C5A566;font-family:'Inter',sans-serif;
+  font-size:clamp(9px,.75vw,11px);font-weight:700;letter-spacing:3.5px;
+  text-transform:uppercase;padding:clamp(11px,1.5vh,16px);margin-top:clamp(8px,1.2vh,14px);
+  cursor:pointer;transition:all .3s;
+}
+.btn:hover{background:rgba(197,165,102,.2);border-color:#C5A566;transform:translateY(-2px);}
+.err{color:rgba(220,110,110,.8);font-size:clamp(10px,.85vw,12px);padding:10px 14px;margin-top:12px;background:rgba(180,60,60,.06);border:1px solid rgba(180,60,60,.2);border-radius:8px;}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(197,165,102,.09);border-radius:10px;overflow:hidden;margin-top:clamp(14px,2vh,22px);}
+.gs{background:#04060C;padding:clamp(10px,1.4vh,16px) clamp(10px,1.2vw,16px);}
+.gsn{font-family:'Cormorant Garamond',serif;font-size:clamp(16px,1.8vw,26px);font-weight:600;color:#C5A566;line-height:1;}
+.gsl{font-size:clamp(7px,.58vw,9px);font-weight:600;letter-spacing:2px;text-transform:uppercase;color:rgba(237,229,212,.18);margin-top:4px;}
+.why{margin-top:clamp(10px,1.5vh,16px);padding-top:clamp(10px,1.4vh,14px);border-top:1px solid rgba(197,165,102,.07);}
+.why-lbl{font-size:clamp(7px,.6vw,9px);font-weight:600;letter-spacing:3px;text-transform:uppercase;color:rgba(197,165,102,.22);margin-bottom:10px;}
+.why-row{display:flex;}
+.wi{flex:1;padding:0 10px;border-right:1px solid rgba(197,165,102,.07);text-align:center;}
+.wi:first-child{padding-left:0;text-align:left;}
+.wi:last-child{border-right:none;}
+.win{font-family:'Cormorant Garamond',serif;font-size:clamp(13px,1.3vw,18px);font-weight:600;color:#C5A566;line-height:1;}
+.wil{font-size:clamp(7px,.6vw,9px);color:rgba(237,229,212,.18);margin-top:3px;line-height:1.4;}
+.status{display:flex;align-items:center;gap:6px;margin-top:clamp(10px,1.4vh,14px);font-size:clamp(7px,.6vw,9px);color:rgba(197,165,102,.18);letter-spacing:1.5px;text-transform:uppercase;}
+.sdot{width:5px;height:5px;border-radius:50%;background:#4CAF50;animation:pd 2.5s ease-in-out infinite;}
+@keyframes pd{0%,100%{opacity:.3;transform:scale(1)}50%{opacity:1;transform:scale(1.2)}}
+.seal{position:fixed;bottom:28px;right:22px;display:flex;flex-direction:column;align-items:flex-end;gap:2px;opacity:.5;}
+.seal-line{width:100%;height:1px;background:linear-gradient(90deg,transparent,rgba(197,165,102,.5));margin-bottom:4px;}
+.seal-lbl{font-size:7px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:rgba(197,165,102,.28);text-align:right;}
+.seal-name{font-family:'Great Vibes',cursive;font-size:18px;color:rgba(197,165,102,.5);line-height:1;text-align:right;}
+.seal-sub{font-size:6px;letter-spacing:2px;text-transform:uppercase;color:rgba(197,165,102,.18);text-align:right;margin-top:1px;}
+@media(max-width:768px){
+  .wrap{grid-template-columns:1fr;}
+  .L{border-right:none;border-bottom:1px solid rgba(197,165,102,.1);}
+  .seal{display:none;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="L">
+    <div class="brand">
+      <div class="mark">EM</div>
+      <div class="bname">Edson Medeiros · Consultorias</div>
+    </div>
+    <div class="mid">
+      <div class="pname">Extrato<span class="x">X</span></div>
+      <div class="ptag">O robô que audita seu extrato em 10 segundos.</div>
+      <div class="spd">
+        <div class="spdn">10s</div>
+        <div>
+          <div class="spdt">Análise completa do extrato</div>
+          <div class="spds">Do upload ao relatório pronto — sem esforço manual</div>
+        </div>
+      </div>
+      <div class="bens">
+        <div class="ben"><div class="bnum">01</div><div><div class="btt">Precisão de 100%</div><div class="bdd">Leitura posicional por coluna X — distingue débito de crédito sem falhas</div></div></div>
+        <div class="ben"><div class="bnum">02</div><div><div class="btt">19 rubricas monitoradas</div><div class="bdd">CESTA, MORA, ANUIDADE, ENCARGOS, PARCELA, SEGURO e mais — detectadas automaticamente</div></div></div>
+        <div class="ben"><div class="bnum">03</div><div><div class="btt">Relatório jurídico pronto</div><div class="bdd">Planilha com Art. 42 CDC em dobro, pronta para peticionamento instantaneamente</div></div></div>
+      </div>
+    </div>
+    <div class="lfoot">(92) 99508-7379 &nbsp;·&nbsp; edson.senabr@gmail.com</div>
+  </div>
+
+  <div class="R">
+    <div>
+      <div class="rlogo">Extrato<span class="x">X</span></div>
+      <div class="rsub">Acesse o portal de auditoria</div>
+      <div class="orn"><div class="ornl"></div><div class="ornd">◆</div><div class="ornl"></div></div>
+      <form method="POST" action="/">
+        <div class="fld">
+          <label>E-mail</label>
+          <input type="email" name="email" placeholder="seu@email.com" required autocomplete="email">
+        </div>
+        <div class="fld">
+          <label>Senha</label>
+          <input type="password" name="senha" placeholder="••••••••••" required autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn">◆ &nbsp; Acessar o ExtratoX</button>
+      </form>
+      {% if erro %}
+      <div class="err">✗ {{ erro }}</div>
+      {% endif %}
+    </div>
+    <div>
+      <div class="grid">
+        <div class="gs"><div class="gsn">10s</div><div class="gsl">Análise</div></div>
+        <div class="gs"><div class="gsn">19</div><div class="gsl">Rubricas</div></div>
+        <div class="gs"><div class="gsn">Art.42</div><div class="gsl">CDC auto</div></div>
+      </div>
+      <div class="why">
+        <div class="why-lbl">Por que usar</div>
+        <div class="why-row">
+          <div class="wi"><div class="win">100%</div><div class="wil">Precisão</div></div>
+          <div class="wi"><div class="win">0</div><div class="wil">Esforço manual</div></div>
+          <div class="wi"><div class="win">CDC</div><div class="wil">Art. 42 auto</div></div>
+        </div>
+      </div>
+      <div class="status"><div class="sdot"></div>Sistema online &nbsp;·&nbsp; Versão 2.0</div>
+    </div>
+  </div>
+</div>
+<div class="seal">
+  <div class="seal-line"></div>
+  <div class="seal-lbl">Fundado por</div>
+  <div class="seal-name">Edson Medeiros</div>
+  <div class="seal-sub">Consultorias &amp; Compliance · 2024</div>
+</div>
+</body>
+</html>

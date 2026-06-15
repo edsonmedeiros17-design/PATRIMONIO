@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>ExtratoX — Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;min-height:100%}
+body{font-family:'Inter',sans-serif;color:#EDE5D4;background:#050810;
+  background-image:radial-gradient(circle,rgba(197,165,102,.042) 1px,transparent 1px);
+  background-size:28px 28px;}
+
+/* ── NAV ── */
+nav{
+  position:sticky;top:0;z-index:100;
+  height:56px;background:rgba(5,8,16,.92);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(197,165,102,.1);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 40px;
+}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;color:#EDE5D4;}
+.nav-logo span{color:#C5A566;}
+.nav-right{display:flex;align-items:center;gap:20px;}
+.nav-badge{font-size:.55rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:rgba(197,165,102,.5);background:rgba(197,165,102,.08);border:1px solid rgba(197,165,102,.15);border-radius:20px;padding:3px 10px;}
+.nav-status{display:flex;align-items:center;gap:5px;font-size:.6rem;color:rgba(197,165,102,.3);letter-spacing:1.5px;text-transform:uppercase;}
+.sdot{width:4px;height:4px;border-radius:50%;background:#4CAF50;animation:pd 2.5s infinite;}
+@keyframes pd{0%,100%{opacity:.3;transform:scale(1)}50%{opacity:1;transform:scale(1.3)}}
+.nav-logout{font-size:.6rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:rgba(197,165,102,.35);text-decoration:none;padding:6px 14px;border:1px solid rgba(197,165,102,.2);border-radius:6px;transition:all .2s;}
+.nav-logout:hover{color:#C5A566;border-color:rgba(197,165,102,.45);}
+
+/* ── LAYOUT ── */
+.main{display:grid;grid-template-columns:260px 1fr;min-height:calc(100vh - 56px);}
+
+/* ── SIDEBAR ── */
+aside{
+  background:#030508;border-right:1px solid rgba(197,165,102,.1);
+  padding:28px 0;display:flex;flex-direction:column;
+  position:sticky;top:56px;height:calc(100vh - 56px);overflow-y:auto;
+}
+.sb-head{padding:0 20px 18px;border-bottom:1px solid rgba(197,165,102,.08);}
+.sb-ey{font-size:.5rem;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:rgba(197,165,102,.32);margin-bottom:4px;}
+.sb-title{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:600;color:#EDE5D4;}
+.sb-title span{color:#C5A566;}
+.sb-tip{margin:10px 16px;padding:10px 12px;background:rgba(197,165,102,.04);border:1px solid rgba(197,165,102,.1);border-radius:8px;font-size:.7rem;color:rgba(237,229,212,.28);line-height:1.6;}
+.sb-actions{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin:8px 16px 12px;}
+.sb-btn{padding:6px 0;font-size:.55rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;border:none;transition:all .2s;}
+.sb-btn-sel{background:rgba(197,165,102,.1);color:rgba(197,165,102,.7);}
+.sb-btn-sel:hover{background:rgba(197,165,102,.18);}
+.sb-btn-des{background:rgba(255,255,255,.03);color:rgba(237,229,212,.2);}
+.sb-btn-des:hover{background:rgba(255,255,255,.06);color:rgba(237,229,212,.4);}
+.sb-div{height:1px;background:rgba(197,165,102,.07);margin:4px 0;}
+.sb-item{display:flex;align-items:center;gap:8px;padding:8px 16px;border-left:2px solid transparent;cursor:pointer;transition:all .15s;}
+.sb-item:hover{background:rgba(197,165,102,.04);border-left-color:rgba(197,165,102,.2);}
+.sb-item input[type=checkbox]{display:none;}
+.sb-item.checked{border-left-color:#C5A566;background:rgba(197,165,102,.06);}
+.sb-dot{width:4px;height:4px;border-radius:50%;background:rgba(197,165,102,.25);flex-shrink:0;}
+.sb-item.checked .sb-dot{background:#C5A566;}
+.sb-lbl{font-size:.68rem;font-weight:500;letter-spacing:.8px;text-transform:uppercase;color:rgba(237,229,212,.22);}
+.sb-item.checked .sb-lbl{color:rgba(197,165,102,.85);}
+.sb-count{margin:6px 16px 12px;font-size:.52rem;letter-spacing:2px;text-transform:uppercase;color:rgba(197,165,102,.22);}
+
+/* ── CONTEÚDO ── */
+.content{padding:36px 40px;}
+
+/* Header */
+.c-header{margin-bottom:32px;}
+.c-ey{font-size:.55rem;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:rgba(197,165,102,.32);margin-bottom:6px;}
+.c-title{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:600;color:#EDE5D4;margin-bottom:4px;}
+.c-title span{color:#C5A566;}
+.c-sub{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:.9rem;color:rgba(197,165,102,.35);}
+
+/* Divider */
+.divider{display:flex;align-items:center;gap:14px;margin:28px 0 22px;}
+.div-line{flex:1;height:1px;background:linear-gradient(90deg,rgba(197,165,102,.05),rgba(197,165,102,.2),rgba(197,165,102,.05));}
+.div-pill{display:flex;align-items:center;gap:8px;padding:5px 16px;border:1px solid rgba(197,165,102,.16);border-radius:100px;background:rgba(197,165,102,.03);}
+.div-lbl{font-size:.55rem;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:rgba(197,165,102,.4);}
+
+/* Upload */
+.upload-box{
+  border:1px dashed rgba(197,165,102,.22);border-radius:14px;
+  background:rgba(197,165,102,.02);padding:36px;text-align:center;
+  transition:all .3s;cursor:pointer;
+}
+.upload-box:hover{border-color:rgba(197,165,102,.45);background:rgba(197,165,102,.05);}
+.upload-icon{font-size:2rem;color:rgba(197,165,102,.4);margin-bottom:12px;}
+.upload-title{font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:rgba(237,229,212,.6);margin-bottom:6px;}
+.upload-sub{font-size:.75rem;color:rgba(197,165,102,.35);margin-bottom:20px;}
+.upload-input{display:none;}
+.upload-btn{
+  display:inline-block;padding:9px 24px;
+  background:rgba(197,165,102,.08);border:1px solid rgba(197,165,102,.3);
+  border-radius:8px;color:#C5A566;font-size:.65rem;font-weight:600;
+  letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .25s;
+}
+.upload-btn:hover{background:rgba(197,165,102,.15);border-color:#C5A566;}
+.upload-selected{font-size:.75rem;color:rgba(197,165,102,.5);margin-top:10px;}
+.submit-btn{
+  width:100%;margin-top:16px;padding:14px;
+  background:rgba(197,165,102,.11);border:1px solid rgba(197,165,102,.4);
+  border-radius:8px;color:#C5A566;font-family:'Inter',sans-serif;
+  font-size:.7rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;
+  cursor:pointer;transition:all .3s;
+}
+.submit-btn:hover{background:rgba(197,165,102,.2);border-color:#C5A566;transform:translateY(-1px);}
+
+/* Erro */
+.err-box{padding:12px 16px;margin-top:14px;background:rgba(180,60,60,.06);border:1px solid rgba(180,60,60,.22);border-radius:8px;color:rgba(220,110,110,.8);font-size:.8rem;}
+
+/* Tutorial */
+.tutorial{display:flex;align-items:center;gap:20px;padding:16px 0;flex-wrap:wrap;}
+.tut-step{display:flex;align-items:center;gap:8px;}
+.tut-n{width:22px;height:22px;border-radius:50%;border:1px solid rgba(197,165,102,.22);display:flex;align-items:center;justify-content:center;font-size:.6rem;font-weight:600;color:rgba(197,165,102,.5);flex-shrink:0;}
+.tut-t{font-size:.75rem;color:rgba(237,229,212,.32);}
+.tut-arr{font-size:.6rem;color:rgba(197,165,102,.18);}
+
+/* Métricas */
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:28px;}
+.met{background:linear-gradient(145deg,#111823 0%,#0A0F18 100%);border:1px solid rgba(197,165,102,.12);border-top:2px solid rgba(197,165,102,.45);border-radius:14px;padding:22px 20px;transition:all .3s;}
+.met:hover{transform:translateY(-3px);border-color:rgba(197,165,102,.25);}
+.met-icon{width:34px;height:34px;border-radius:9px;border:1px solid rgba(197,165,102,.18);background:rgba(197,165,102,.07);display:flex;align-items:center;justify-content:center;font-size:1rem;margin-bottom:14px;color:rgba(197,165,102,.7);}
+.met-lbl{font-size:.58rem;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:rgba(197,165,102,.42);margin-bottom:6px;}
+.met-val{font-family:'Cormorant Garamond',serif;font-size:2.4rem;font-weight:600;color:#C5A566;line-height:1;background:linear-gradient(135deg,#D4B87A,#C5A566);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.met-sub{font-size:.66rem;color:rgba(197,165,102,.28);margin-top:5px;font-style:italic;}
+
+/* Tabela */
+.table-wrap{border:1px solid rgba(197,165,102,.12);border-radius:12px;overflow:hidden;margin-bottom:28px;}
+table{width:100%;border-collapse:collapse;}
+thead th{background:#111823;color:rgba(197,165,102,.6);font-size:.58rem;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;padding:13px 16px;text-align:left;border-bottom:1px solid rgba(197,165,102,.15);}
+tbody td{font-size:.8rem;color:rgba(237,229,212,.7);padding:10px 16px;border-bottom:1px solid rgba(197,165,102,.06);}
+tbody tr:last-child td{border-bottom:none;}
+tbody tr:hover td{background:rgba(197,165,102,.04);}
+.tag-cat{display:inline-block;font-size:.6rem;font-weight:600;padding:2px 8px;border-radius:20px;background:rgba(197,165,102,.1);border:1px solid rgba(197,165,102,.2);color:rgba(197,165,102,.8);}
+
+/* Downloads */
+.dl-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.dl-btn{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 18px;background:#111823;border:1px solid rgba(197,165,102,.14);
+  border-radius:12px;color:rgba(197,165,102,.75);text-decoration:none;
+  font-size:.7rem;font-weight:500;letter-spacing:1px;text-transform:uppercase;
+  transition:all .28s;position:relative;overflow:hidden;
+}
+.dl-btn::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:linear-gradient(180deg,transparent,rgba(197,165,102,.5),transparent);opacity:.4;transition:opacity .25s;}
+.dl-btn:hover{background:#19222F;border-color:rgba(197,165,102,.35);color:#C5A566;transform:translateX(4px);}
+.dl-btn:hover::before{opacity:1;}
+.dl-val{font-size:.62rem;color:rgba(197,165,102,.4);}
+
+/* How cards */
+.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:28px;}
+.how-card{background:linear-gradient(145deg,#111823 0%,#0A0F18 100%);border:1px solid rgba(197,165,102,.1);border-radius:14px;padding:24px 20px;transition:all .3s;}
+.how-card:hover{border-color:rgba(197,165,102,.25);transform:translateY(-3px);}
+.how-n{font-family:'Cormorant Garamond',serif;font-size:2.8rem;font-weight:300;color:rgba(197,165,102,.08);line-height:1;margin-bottom:12px;}
+.how-icon{width:42px;height:42px;background:rgba(197,165,102,.06);border:1px solid rgba(197,165,102,.14);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin-bottom:14px;color:rgba(197,165,102,.6);transition:all .3s;}
+.how-card:hover .how-icon{background:rgba(197,165,102,.12);border-color:rgba(197,165,102,.3);}
+.how-title{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:600;color:#EDE5D4;margin-bottom:8px;}
+.how-desc{font-size:.78rem;color:rgba(237,229,212,.32);line-height:1.7;margin-bottom:12px;}
+.how-tip{font-size:.66rem;color:rgba(197,165,102,.4);padding-top:12px;border-top:1px solid rgba(197,165,102,.08);}
+
+/* Rub cards */
+.rub-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:28px;}
+.rub-card{background:rgba(197,165,102,.03);border:1px solid rgba(197,165,102,.08);border-radius:10px;padding:16px 14px;transition:all .22s;}
+.rub-card:hover{background:rgba(197,165,102,.06);border-color:rgba(197,165,102,.18);}
+.rub-title{font-family:'Cormorant Garamond',serif;font-size:.95rem;font-weight:600;color:rgba(197,165,102,.8);margin-bottom:5px;}
+.rub-desc{font-size:.72rem;color:rgba(237,229,212,.28);line-height:1.55;}
+
+/* Seal */
+.seal{position:fixed;bottom:22px;right:22px;display:flex;flex-direction:column;align-items:flex-end;gap:2px;opacity:.5;pointer-events:none;z-index:10;}
+.seal-line{width:100%;height:1px;background:linear-gradient(90deg,transparent,rgba(197,165,102,.5));margin-bottom:4px;}
+.seal-lbl{font-size:7px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:rgba(197,165,102,.28);text-align:right;}
+.seal-name{font-family:'Great Vibes',cursive;font-size:18px;color:rgba(197,165,102,.5);line-height:1;text-align:right;}
+.seal-sub{font-size:6px;letter-spacing:2px;text-transform:uppercase;color:rgba(197,165,102,.18);text-align:right;margin-top:1px;}
+
+/* Scroll sidebar */
+aside::-webkit-scrollbar{width:2px;}
+aside::-webkit-scrollbar-thumb{background:rgba(197,165,102,.2);border-radius:2px;}
+
+@media(max-width:900px){
+  .main{grid-template-columns:1fr;}
+  aside{position:static;height:auto;}
+  .metrics{grid-template-columns:1fr 1fr;}
+  .dl-grid{grid-template-columns:1fr;}
+  .how-grid,.rub-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Extrato<span>X</span></div>
+  <div class="nav-right">
+    <div class="nav-badge">v 2.0</div>
+    <div class="nav-status"><div class="sdot"></div>Sistema Online</div>
+    <a href="/logout" class="nav-logout">Sair</a>
+  </div>
+</nav>
+
+<div class="main">
+
+  <!-- SIDEBAR -->
+  <aside>
+    <div class="sb-head">
+      <div class="sb-ey">Painel de Controle</div>
+      <div class="sb-title">Rubricas de <span>Auditoria</span></div>
+    </div>
+    <div class="sb-tip">Selecione as cobranças que deseja auditar. Cada rubrica representa um tipo de cobrança bancária identificada automaticamente.</div>
+
+    <form id="form-rubricas" method="POST" action="/dashboard" enctype="multipart/form-data">
+      <input type="hidden" name="action" value="auditar">
+      <div class="sb-actions">
+        <button type="button" class="sb-btn sb-btn-sel" onclick="marcarTodas()">+ Marcar todas</button>
+        <button type="button" class="sb-btn sb-btn-des" onclick="desmarcarTodas()">✕ Desmarcar</button>
+      </div>
+      <div class="sb-div"></div>
+
+      {% for r in rubricas %}
+      <label class="sb-item {% if r in sel %}checked{% endif %}" id="lbl-{{loop.index}}">
+        <input type="checkbox" name="rubricas" value="{{ r }}" {% if r in sel %}checked{% endif %}
+               onchange="toggleCheck(this)">
+        <div class="sb-dot"></div>
+        <div class="sb-lbl">{{ r }}</div>
+      </label>
+      {% endfor %}
+      <div class="sb-count" id="count-lbl">{{ sel|length }} de {{ rubricas|length }} selecionadas</div>
+
+      <!-- Upload dentro do form -->
+      <div style="padding:0 16px 16px;">
+        <input type="file" name="pdf" id="pdf-input" class="upload-input" accept=".pdf">
+        <div class="upload-selected" id="file-name" style="display:none"></div>
+        <button type="submit" class="submit-btn">◆ &nbsp; Analisar Extrato PDF</button>
+      </div>
+    </form>
+  </aside>
+
+  <!-- CONTEÚDO -->
+  <div class="content">
+    <div class="c-header">
+      <div class="c-ey">Assessoria Jurídica · Auditoria Bancária Inteligente</div>
+      <div class="c-title">Edson <span>Medeiros</span></div>
+      <div class="c-sub">Consultorias &amp; Compliance</div>
+    </div>
+
+    <!-- Upload -->
+    <div class="divider">
+      <div class="div-line"></div>
+      <div class="div-pill"><div class="div-lbl">Análise de Extrato</div></div>
+      <div class="div-line"></div>
+    </div>
+
+    <div class="tutorial">
+      <div class="tut-step"><div class="tut-n">1</div><div class="tut-t">Selecione as rubricas na barra lateral</div></div>
+      <div class="tut-arr">→</div>
+      <div class="tut-step"><div class="tut-n">2</div><div class="tut-t">Faça upload do extrato PDF</div></div>
+      <div class="tut-arr">→</div>
+      <div class="tut-step"><div class="tut-n">3</div><div class="tut-t">Baixe as planilhas geradas</div></div>
+    </div>
+
+    <!-- Área de upload clicável -->
+    <div class="upload-box" onclick="document.getElementById('pdf-input').click()" style="margin-top:16px">
+      <div class="upload-icon">📄</div>
+      <div class="upload-title">Arraste o extrato bancário ou clique para selecionar</div>
+      <div class="upload-sub">Suporta extratos Bradesco em PDF · Múltiplas páginas aceitas</div>
+      <div class="upload-btn">Selecionar PDF</div>
+    </div>
+
+    {% if erro %}
+    <div class="err-box">✗ {{ erro }}</div>
+    {% endif %}
+
+    {% if resultado %}
+    <!-- MÉTRICAS -->
+    <div class="divider" style="margin-top:36px">
+      <div class="div-line"></div>
+      <div class="div-pill"><div class="div-lbl">Resultado da Análise</div></div>
+      <div class="div-line"></div>
+    </div>
+    <div class="metrics">
+      <div class="met">
+        <div class="met-icon">💰</div>
+        <div class="met-lbl">Total Recuperável</div>
+        <div class="met-val">R$ {{ "%.2f"|format(resultado.total)|replace(".",",") }}</div>
+        <div class="met-sub">Soma de todos os débitos indevidos</div>
+      </div>
+      <div class="met">
+        <div class="met-icon">📊</div>
+        <div class="met-lbl">Lançamentos</div>
+        <div class="met-val">{{ resultado.lancamentos }}</div>
+        <div class="met-sub">Registros de cobranças identificadas</div>
+      </div>
+      <div class="met">
+        <div class="met-icon">🏷</div>
+        <div class="met-lbl">Categorias</div>
+        <div class="met-val">{{ resultado.categorias }}</div>
+        <div class="met-sub">Tipos de rubrica distintas encontradas</div>
+      </div>
+    </div>
+
+    <!-- DOWNLOADS -->
+    <div class="divider">
+      <div class="div-line"></div>
+      <div class="div-pill"><div class="div-lbl">Planilhas de Cálculo</div></div>
+      <div class="div-line"></div>
+    </div>
+    <p style="font-size:.8rem;color:rgba(237,229,212,.3);margin-bottom:16px">Cada planilha inclui tabela mensal, total anual e valor em dobro (Art. 42 CDC) — prontas para uso jurídico</p>
+    <div class="dl-grid">
+      {% for cat in resultado.cats %}
+      <a href="/download/{{ cat|urlencode }}" class="dl-btn">
+        <span>◆ &nbsp; {{ cat }}</span>
+        <span class="dl-val">R$ {{ "%.2f"|format(resultado.por_cat[cat])|replace(".",",") }}</span>
+      </a>
+      {% endfor %}
+    </div>
+
+    <!-- TABELA -->
+    <div class="divider">
+      <div class="div-line"></div>
+      <div class="div-pill"><div class="div-lbl">Lançamentos Identificados &nbsp;— {{ resultado.lancamentos }} registros</div></div>
+      <div class="div-line"></div>
+    </div>
+    <p style="font-size:.78rem;color:rgba(237,229,212,.28);margin-bottom:16px">Ordenados cronologicamente · Somente débitos · Valores confirmados por posição de coluna no PDF</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Data</th>
+            <th>Categoria</th>
+            <th>Valor</th>
+            <th>Histórico</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in resultado.rows %}
+          <tr>
+            <td>{{ row.DATA }}</td>
+            <td><span class="tag-cat">{{ row.CATEGORIA }}</span></td>
+            <td>R$ {{ row.VALOR }}</td>
+            <td style="font-size:.72rem;color:rgba(237,229,212,.45)">{{ row['HISTÓRICO'][:60] }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <form method="POST" action="/dashboard" style="margin-bottom:20px">
+      <input type="hidden" name="action" value="limpar">
+      <button type="submit" style="background:transparent;border:1px solid rgba(197,165,102,.2);border-radius:8px;color:rgba(197,165,102,.4);font-size:.6rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;padding:8px 18px;cursor:pointer;">✕ Limpar Resultado</button>
+    </form>
+
+    {% else %}
+    <!-- COMO FUNCIONA -->
+    <div class="divider" style="margin-top:40px">
+      <div class="div-line"></div>
+      <div class="div-pill"><div class="div-lbl">Como Funciona</div></div>
+      <div class="div-line"></div>
+    </div>
+    <div class="how-grid">
+      <div class="how-card">
+        <div class="how-n">01</div>
+        <div class="how-icon">📄</div>
+        <div class="how-title">Faça o Upload</div>
+        <div class="how-desc">Importe o extrato bancário em PDF. Aceita extratos Bradesco com múltiplas páginas e anos.</div>
+        <div class="how-tip">✦ Suporta extratos de vários anos em um único PDF</div>
+      </div>
+      <div class="how-card" style="border-top-color:rgba(197,165,102,.65)">
+        <div class="how-n">02</div>
+        <div class="how-icon">🔍</div>
+        <div class="how-title">Análise Automática</div>
+        <div class="how-desc">O motor lê cada linha do extrato, identifica datas, valores e rubricas com precisão posicional por coluna.</div>
+        <div class="how-tip">✦ Distingue débitos de créditos automaticamente</div>
+      </div>
+      <div class="how-card">
+        <div class="how-n">03</div>
+        <div class="how-icon">📥</div>
+        <div class="how-title">Baixe as Planilhas</div>
+        <div class="how-desc">Gera Excel por rubrica com tabela mensal/anual e cálculo em dobro (Art. 42 CDC) para uso jurídico.</div>
+        <div class="how-tip">✦ Pronta para peticionamento sem edição manual</div>
+      </div>
+    </div>
+
+    <!-- RUBRICAS INFO -->
+    <div class="divider">
+      <div class="div-line"></div>
+      <div class="div-pill"><div class="div-lbl">Rubricas Monitoradas</div></div>
+      <div class="div-line"></div>
+    </div>
+    <p style="font-size:.8rem;color:rgba(237,229,212,.28);margin-bottom:16px;text-align:center">Selecione na barra lateral as cobranças que deseja auditar</p>
+    <div class="rub-grid">
+      <div class="rub-card"><div class="rub-title">Cesta / Pacote</div><div class="rub-desc">Tarifas de manutenção — frequentemente cobradas sem contratação formal</div></div>
+      <div class="rub-card"><div class="rub-title">Mora Crédito Pessoal</div><div class="rub-desc">Juros de mora sobre contratos — podem ser abusivos ou duplicados</div></div>
+      <div class="rub-card"><div class="rub-title">Encargos de Limite</div><div class="rub-desc">Cobranças sobre limite de crédito — verifique se há contratação expressa</div></div>
+      <div class="rub-card"><div class="rub-title">Anuidade de Cartão</div><div class="rub-desc">Taxa anual cobrada mesmo em cartões sem anuidade contratada</div></div>
+      <div class="rub-card"><div class="rub-title">Parcela Crédito Pessoal</div><div class="rub-desc">Parcelas de empréstimos — identifica cobranças após liquidação</div></div>
+      <div class="rub-card"><div class="rub-title">Seguro / Previdência</div><div class="rub-desc">Seguros vinculados sem consentimento expresso do titular</div></div>
+    </div>
+    {% endif %}
+  </div>
+</div>
+
+<!-- SEAL -->
+<div class="seal">
+  <div class="seal-line"></div>
+  <div class="seal-lbl">Fundado por</div>
+  <div class="seal-name">Edson Medeiros</div>
+  <div class="seal-sub">Consultorias &amp; Compliance · 2024</div>
+</div>
+
+<script>
+function toggleCheck(cb){
+  var lbl=cb.closest('label');
+  lbl.classList.toggle('checked',cb.checked);
+  atualizarCount();
+}
+function marcarTodas(){
+  document.querySelectorAll('.sb-item input').forEach(function(cb){cb.checked=true;cb.closest('label').classList.add('checked');});
+  atualizarCount();
+}
+function desmarcarTodas(){
+  document.querySelectorAll('.sb-item input').forEach(function(cb){cb.checked=false;cb.closest('label').classList.remove('checked');});
+  atualizarCount();
+}
+function atualizarCount(){
+  var total=document.querySelectorAll('.sb-item input').length;
+  var sel=document.querySelectorAll('.sb-item input:checked').length;
+  document.getElementById('count-lbl').textContent=sel+' de '+total+' selecionadas';
+}
+// Upload
+document.getElementById('pdf-input').addEventListener('change',function(){
+  var fn=document.getElementById('file-name');
+  if(this.files.length>0){
+    fn.textContent='📎 '+this.files[0].name;
+    fn.style.display='block';
+  }
+});
+// Upload box drag
+var box=document.querySelector('.upload-box');
+box.addEventListener('dragover',function(e){e.preventDefault();this.style.borderColor='rgba(197,165,102,.6)';});
+box.addEventListener('dragleave',function(){this.style.borderColor='';});
+box.addEventListener('drop',function(e){
+  e.preventDefault();this.style.borderColor='';
+  var f=e.dataTransfer.files[0];
+  if(f&&f.name.endsWith('.pdf')){
+    var dt=new DataTransfer();dt.items.add(f);
+    document.getElementById('pdf-input').files=dt.files;
+    document.getElementById('file-name').textContent='📎 '+f.name;
+    document.getElementById('file-name').style.display='block';
+  }
+});
+</script>
+</body>
+</html>
